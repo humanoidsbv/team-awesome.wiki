@@ -57,14 +57,14 @@ Create an `.eslintrc` file in the root of the app and add the following lines:
 
 ```
 ## Create initial page
-Create an `index.js` file in the directory `pages/` and add the following line:
+Create an `index.js` file in the directory `./pages/` and add the following line:
 ```
 export default () => <div>Welcome to Team Awesome!</div>;
 
 ```
 
 ## Extend linting for pages
-Create an `.eslintrc` file in the pages directory and add the following lines:
+Create an `.eslintrc` file in the directory `./pages/` and add the following lines:
 ```
 {
   "extends": "../.eslintrc",
@@ -81,3 +81,31 @@ Run the following command in the terminal:
 Open `http://localhost:3000` in Chrome
 
 ## Configure Sass
+Create a `next.config.js` file in the root directory and add the following lines:
+```
+const withSass = require('@zeit/next-sass');
+
+module.exports = withSass();
+```
+
+Create a `_document.js` file in the directory `./pages/` and add the following lines:
+```
+import React from 'react';
+import Document, { Head, Main, NextScript } from 'next/document';
+
+export default class MyDocument extends Document {
+  render() {
+    return (
+      <html lang="en">
+        <Head>
+          <link rel="stylesheet" href="/_next/static/style.css" />
+        </Head>
+        <body>
+          <Main />
+          <NextScript />
+        </body>
+      </html>
+    );
+  }
+}
+```
