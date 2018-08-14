@@ -36,8 +36,9 @@ trim_trailing_whitespace = true
 ```
 
 ## Configure code linting
-Execute the following command in the terminal and follow the instructions:
-`npm install --save-dev babel-eslint eslint eslint-config-airbnb eslint-plugin-babel eslint-plugin-import eslint-plugin-jsx-a11y eslint-plugin-react @zeit/next-sass node-sass`
+Execute the following commands in the terminal and follow the instructions:
+`npm install --save @zeit/next-sass node-sass`
+`npm install --save-dev babel-eslint eslint eslint-config-airbnb eslint-plugin-babel eslint-plugin-import eslint-plugin-jsx-a11y eslint-plugin-react`
 
 Create an `.eslintrc` file in the root of the app and add the following lines:
 ```
