@@ -20,6 +20,7 @@ Create a `.gitignore` file in the root of the app and add the following line:
 ```
 .next/
 node_modules/
+.DS_Store
 
 ```
 
