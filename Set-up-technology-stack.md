@@ -4,7 +4,7 @@ Execute the following command in the terminal and follow the instructions:
 
 ## Install initial dependencies
 Execute the following command in the terminal
-`npm install --save next react react-dom prop-types`
+`npm install --save next react react-dom prop-types @zeit/next-sass node-sass`
 
 ## Configure scripts
 Add the following to `package.json`:
@@ -38,8 +38,6 @@ trim_trailing_whitespace = true
 
 ## Configure code linting
 Execute the following commands in the terminal and follow the instructions:
-
-`npm install --save @zeit/next-sass node-sass`
 
 `npm install --save-dev babel-eslint eslint eslint-config-airbnb eslint-plugin-babel eslint-plugin-import eslint-plugin-jsx-a11y eslint-plugin-react`
 
