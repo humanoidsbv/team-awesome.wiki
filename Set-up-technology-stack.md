@@ -1,39 +1,45 @@
-## Initialize the app
+## Install Gatsby
+Execute the following command in the terminal:
+`npm install -g gatsby-cli`
+
+## Create new Gatsby project
 Execute the following command in the terminal and follow the instructions:
-`npm init`
+`gatsby new team-awesome https://github.com/gatsbyjs/gatsby-starter-hello-world`
 
-## Install initial dependencies
-Execute the following command in the terminal
-`npm install --save next react react-dom prop-types @zeit/next-sass node-sass`
+## Install CSS dependencies
+Execute the following command in the terminal:
+`npm install --save autoprefixer gatsby-plugin-postcss gatsby-plugin-react-svg postcss-custom-media postcss-custom-properties postcss-import postcss-modules-scope postcss-url`
 
-## Configure scripts
-Add the following to `package.json`:
+Replace the contents of `gatsby-config.js` with the following code:
 ```
-  "scripts": {
-    "dev": "next",
-    "build": "next build",
-    "start": "next start"
-  }
-```
-## Ignore dependencies in version control
-Create a `.gitignore` file in the root of the app and add the following line:
-```
-.next/
-node_modules/
-.DS_Store
-
-```
-
-## Set file formatting defaults
-Create an `.editorconfig` file in the root of the app and add the following lines:
-```
-[*]
-charset = utf-8
-indent_size = 2
-indent_style = space
-insert_final_newline = true
-trim_trailing_whitespace = true
-
+module.exports = {
+  plugins: [
+    {
+      resolve: `gatsby-plugin-postcss`,
+      options: {
+        cssLoaderOptions: {
+          camelCase: false,
+        },
+        postCssPlugins: [
+          require('postcss-import'),
+          require('postcss-url'),
+          require('postcss-custom-properties')({ preserve: false }),
+          require('postcss-custom-media'),
+          require('postcss-modules-scope'),
+          require('autoprefixer')
+        ]
+      }
+    },
+    {
+      resolve: 'gatsby-plugin-react-svg',
+      options: {
+        rule: {
+          include: /assets/
+        }
+      }
+    }
+  ]
+}
 ```
 
 ## Configure code linting
@@ -58,12 +64,6 @@ Create an `.eslintrc` file in the root of the app and add the following lines:
 }
 
 ```
-## Create initial page
-Create an `index.js` file in the directory `./pages/` and add the following line:
-```
-export default () => <div>Welcome to Team Awesome!</div>;
-
-```
 
 ## Extend linting for pages
 Create an `.eslintrc` file in the directory `./pages/` and add the following lines:
@@ -78,36 +78,6 @@ Create an `.eslintrc` file in the directory `./pages/` and add the following lin
 
 ## Run the app
 Run the following command in the terminal:
-`npm run dev`
+`npm start`
 
-Open `http://localhost:3000` in Chrome
-
-## Configure Sass
-Create a `next.config.js` file in the root directory and add the following lines:
-```
-const withSass = require('@zeit/next-sass');
-
-module.exports = withSass();
-```
-
-Create a `_document.js` file in the directory `./pages/` and add the following lines:
-```
-import React from 'react';
-import Document, { Head, Main, NextScript } from 'next/document';
-
-export default class MyDocument extends Document {
-  render() {
-    return (
-      <html lang="en">
-        <Head>
-          <link rel="stylesheet" href="/_next/static/style.css" />
-        </Head>
-        <body>
-          <Main />
-          <NextScript />
-        </body>
-      </html>
-    );
-  }
-}
-```
+Open `http://localhost:8000` in Chrome
