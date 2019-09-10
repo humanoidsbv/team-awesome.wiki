@@ -8,7 +8,7 @@ Execute the following command in the terminal and follow the instructions:
 
 ## Install CSS dependencies
 Execute the following command in the terminal:
-`npm install --save autoprefixer gatsby-plugin-postcss gatsby-plugin-react-svg postcss-custom-media postcss-custom-properties postcss-import postcss-modules-scope postcss-url`
+`npm install --save-dev autoprefixer gatsby-plugin-postcss gatsby-plugin-react-svg postcss-custom-media postcss-custom-properties postcss-import postcss-modules-scope postcss-url`
 
 Replace the contents of `gatsby-config.js` with the following code:
 ```
@@ -45,27 +45,40 @@ module.exports = {
 ## Configure code linting
 Execute the following commands in the terminal and follow the instructions:
 
-`npm install --save-dev babel-eslint eslint eslint-config-airbnb eslint-plugin-babel eslint-plugin-import eslint-plugin-jsx-a11y eslint-plugin-react`
+`npm install --save-dev babel-eslint eslint eslint-config-airbnb eslint-config-prettier eslint-plugin-babel eslint-plugin-import eslint-plugin-jsx-a11y eslint-plugin-prettier eslint-plugin-react`
 
 Create an `.eslintrc` file in the root of the app and add the following lines:
 ```
 {
-  "extends": "airbnb",
+  "extends": ["airbnb", "prettier"],
   "env": {
     "browser": true,
     "node": true
   },
   "parser": "babel-eslint",
-  "plugins": ["babel"],
+  "plugins": ["babel", "prettier"],
   "root": true,
   "rules": {
-    "comma-dangle": [ "error", "never" ]
+    "comma-dangle": ["error", "never"],
+    "prettier/prettier": ["error"]
   }
 }
 
 ```
 
-## Extend linting for pages
+Replace the `.prettierrc` contents with the following:
+
+```
+{
+  "endOfLine": "lf",
+  "semi": true,
+  "singleQuote": true,
+  "tabWidth": 2,
+  "trailingComma": "es5"
+}
+
+```
+
 Create an `.eslintrc` file in the directory `./pages/` and add the following lines:
 ```
 {
