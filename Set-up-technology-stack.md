@@ -82,7 +82,7 @@ Replace the `.prettierrc` contents with the following:
 Create an `.eslintrc` file in the directory `./pages/` and add the following lines:
 ```
 {
-  "extends": "../.eslintrc",
+  "extends": "../../.eslintrc",
   "rules": {
     "react/jsx-filename-extension": [1, { "extensions": [".js", ".jsx"] }]
   }
