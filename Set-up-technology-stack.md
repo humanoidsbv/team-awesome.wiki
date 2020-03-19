@@ -32,7 +32,7 @@ Create an `.eslintrc` file in the root of the app and add the following lines:
 {
   "parser": "@typescript-eslint/parser",
   "plugins": ["@typescript-eslint"],
-  "extends": ["airbnb"],
+  "extends": ["airbnb", "prettier"],
   "rules": {
     "import/extensions": [".js", ".jsx", ".ts", ".tsx"],
     "import/prefer-default-export": "off",
@@ -68,6 +68,13 @@ Replace the `.prettierrc` contents with the following:
   "tabWidth": 2,
   "trailingComma": "none"
 }
+
+```
+
+Add the following to `.vscode/settings.json`:
+```
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true
 
 ```
 
