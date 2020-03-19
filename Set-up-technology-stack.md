@@ -55,8 +55,6 @@ Create an `.eslintrc` file in the root of the app and add the following lines:
     }
   }
 }
-
-
 ```
 
 Replace the `.prettierrc` contents with the following:
@@ -68,14 +66,12 @@ Replace the `.prettierrc` contents with the following:
   "tabWidth": 2,
   "trailingComma": "none"
 }
-
 ```
 
 Add the following to `.vscode/settings.json`:
 ```
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.formatOnSave": true
-
 ```
 
 ## Run the app
